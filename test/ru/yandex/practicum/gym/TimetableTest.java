@@ -62,15 +62,15 @@ public class TimetableTest {
         // Проверить, что за понедельник вернулось одно занятие
         assertEquals(1, timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY).size());
         // Проверить, что за четверг вернулось два занятия в правильном порядке: сначала в 13:00, потом в 20:00
-        NavigableSet<TimeOfDay> timeOfthursdaySet = timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY).
-                navigableKeySet();
+        NavigableSet<TimeOfDay> timeOfthursdaySet = timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY)
+                .navigableKeySet();
         assertEquals(timeOfDay13_00, timeOfthursdaySet.first());
         assertEquals(timeOfDay20_00, timeOfthursdaySet.last());
         // Проверить, что за вторник не вернулось занятий
         assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY));
         // проверить, что в среду занятие в 11:30
-        NavigableSet<TimeOfDay> timeOfWednesdaySet = timetable.getTrainingSessionsForDay(DayOfWeek.WEDNESDAY).
-                navigableKeySet();
+        NavigableSet<TimeOfDay> timeOfWednesdaySet = timetable.getTrainingSessionsForDay(DayOfWeek.WEDNESDAY)
+                .navigableKeySet();
         assertEquals(timeOfDay11_30, timeOfWednesdaySet.first());
     }
 
@@ -139,6 +139,7 @@ public class TimetableTest {
             listOfCoaches.add(entry.getKey());
             listOfTrainingSessionCount.add(entry.getValue());
         }
+        // Проверить, что тренеры отсортированы в правильном порядке
         assertEquals(coachIvan, listOfCoaches.getFirst());
         assertEquals(3, listOfTrainingSessionCount.getFirst());
         assertEquals(coachPeter, listOfCoaches.get(1));

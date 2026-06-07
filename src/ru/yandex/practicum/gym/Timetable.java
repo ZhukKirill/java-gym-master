@@ -34,14 +34,14 @@ public class Timetable {
 
     public TreeMap<Coach, Integer> getCountByCoaches() {
         TreeMap<Coach, Integer> numberOfSessionsForEachCoach = new TreeMap<>();
-        for (Map.Entry<DayOfWeek,TreeMap<TimeOfDay, List<TrainingSession>>> entry: timetable.
-                entrySet()) {
+        for (Map.Entry<DayOfWeek,TreeMap<TimeOfDay, List<TrainingSession>>> entry: timetable
+                .entrySet()) {
             TreeMap<TimeOfDay, List<TrainingSession>> trainingSessionsOnTheCurrentDay = entry.getValue();
             for (List<TrainingSession> value: trainingSessionsOnTheCurrentDay.values()) {
                 for (int i = 0; i < value.size(); i++) {
                     value.get(i).getCoach().setTrainingSessionCount(1);
-                    numberOfSessionsForEachCoach.put(value.get(i).getCoach(), value.get(i).
-                            getCoach().getTrainingSessionCount());
+                    numberOfSessionsForEachCoach.put(value.get(i).getCoach(), value.get(i)
+                            .getCoach().getTrainingSessionCount());
                 }
             }
         }
