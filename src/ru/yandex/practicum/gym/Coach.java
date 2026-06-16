@@ -2,7 +2,7 @@ package ru.yandex.practicum.gym;
 
 import java.util.Objects;
 
-public class Coach {
+public class Coach implements Comparable<Coach> {
 
     //фамилия
     private String surname;
@@ -10,6 +10,8 @@ public class Coach {
     private String name;
     //отчество
     private String middleName;
+    //количество тренировок в неделю
+    private int trainingSessionCount = 0;
 
     public Coach(String surname, String name, String middleName) {
         this.surname = surname;
@@ -22,7 +24,8 @@ public class Coach {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Coach coach = (Coach) o;
-        return Objects.equals(surname, coach.surname) && Objects.equals(name, coach.name) && Objects.equals(middleName, coach.middleName);
+        return Objects.equals(surname, coach.surname) && Objects.equals(name, coach.name) &&
+                Objects.equals(middleName, coach.middleName);
     }
 
     @Override
@@ -40,5 +43,26 @@ public class Coach {
 
     public String getMiddleName() {
         return middleName;
+    }
+
+    public int getTrainingSessionCount() {
+        return trainingSessionCount;
+    }
+
+    public void setTrainingSessionCount(int trainingSessionCount) {
+        this.trainingSessionCount = this.trainingSessionCount + trainingSessionCount;
+    }
+
+    @Override
+    public int compareTo(Coach coach) {
+        int countCompare = coach.getTrainingSessionCount() - trainingSessionCount;
+        if (countCompare != 0) {
+            return countCompare;
+        }
+        int surnameCompare = this.surname.compareTo(coach.surname);
+        if (surnameCompare != 0) return surnameCompare;
+        int nameCompare = this.name.compareTo(coach.name);
+        if (nameCompare != 0) return nameCompare;
+        return this.middleName.compareTo(coach.middleName);
     }
 }
