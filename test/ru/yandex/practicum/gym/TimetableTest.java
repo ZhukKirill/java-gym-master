@@ -1,15 +1,23 @@
 package ru.yandex.practicum.gym;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
 public class TimetableTest {
 
+    private Timetable timetable;
+
+    @BeforeEach
+    void createATable() {
+        timetable = new Timetable();
+    }
+
     @Test
     void testGetTrainingSessionsForDaySingleSession() {
-        Timetable timetable = new Timetable();
 
         Group group = new Group("Акробатика для детей", Age.CHILD, 60);
         Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
@@ -30,10 +38,8 @@ public class TimetableTest {
 
     @Test
     void testGetTrainingSessionsForDayMultipleSessions() {
-        Timetable timetable = new Timetable();
 
         Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
-
         Group groupAdult = new Group("Акробатика для взрослых", Age.ADULT, 90);
         TrainingSession thursdayAdultTrainingSession = new TrainingSession(groupAdult, coach,
                 DayOfWeek.THURSDAY, new TimeOfDay(20, 0));
@@ -76,7 +82,6 @@ public class TimetableTest {
 
     @Test
     void testGetTrainingSessionsForDayAndTime() {
-        Timetable timetable = new Timetable();
 
         Group childGroup = new Group("Акробатика для детей", Age.CHILD, 60);
         Group adultGroup = new Group("Акробатика для взрослых", Age.ADULT, 60);
@@ -106,7 +111,6 @@ public class TimetableTest {
 
     @Test
     void testGetTrainingSessionCountForEachCoach() {
-        Timetable timetable = new Timetable();
 
         Group childGroup = new Group("Акробатика для детей", Age.CHILD, 60);
         Coach coachVasiliy = new Coach("Васильев", "Николай", "Сергеевич");
@@ -146,5 +150,43 @@ public class TimetableTest {
         assertEquals(2, listOfTrainingSessionCount.get(1));
         assertEquals(coachVasiliy, listOfCoaches.get(2));
         assertEquals(1, listOfTrainingSessionCount.getLast());
+    }
+
+    @Test
+    void testGetTrainingSessionCountForSingleCoach() {
+
+        Group childGroup = new Group("Акробатика для детей", Age.CHILD, 60);
+        Group adultGroup = new Group("Акробатика для взрослых", Age.ADULT, 60);
+        Coach coachPeter = new Coach("Сидоров", "Пётр", "Сергеевич");
+        TrainingSession firstTrainingSession = new TrainingSession(childGroup, coachPeter,
+                DayOfWeek.MONDAY, new TimeOfDay(10, 0));
+        TrainingSession secondTrainingSession = new TrainingSession(adultGroup, coachPeter,
+                DayOfWeek.WEDNESDAY, new TimeOfDay(12, 0));
+        timetable.addNewTrainingSession(firstTrainingSession);
+        timetable.addNewTrainingSession(secondTrainingSession);
+        int countOfSessionsBeforeThursday = timetable.getCountByCoaches().get(coachPeter);
+
+        TrainingSession thirdTrainingSession = new TrainingSession(childGroup, coachPeter,
+                DayOfWeek.FRIDAY, new TimeOfDay(10, 0));
+        timetable.addNewTrainingSession(thirdTrainingSession);
+        int countOfSessionsBeforeSaturday = timetable.getCountByCoaches().get(coachPeter);
+
+        // проверить увеличивается ли value в TreeMap<Coach, Integer>, если один тренер ведет несколько занятий
+        assertTrue(countOfSessionsBeforeThursday < countOfSessionsBeforeSaturday);
+    }
+
+    @Test
+    void testGetNull() {
+
+        Group childGroup = new Group("Акробатика для детей", Age.CHILD, 60);
+        Group adultGroup = new Group("Акробатика для взрослых", Age.ADULT, 60);
+        Coach coachPeter = new Coach("Сидоров", "Пётр", "Сергеевич");
+        TrainingSession firstTrainingSession = new TrainingSession(childGroup, coachPeter,
+                DayOfWeek.MONDAY, new TimeOfDay(10, 0));
+        TrainingSession secondTrainingSession = new TrainingSession(adultGroup, coachPeter,
+                DayOfWeek.WEDNESDAY, new TimeOfDay(12, 0));
+
+        // проверить возврат null при попытке вернуть таблицу с занятиями за день без добавления занятий
+        assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY));
     }
 }

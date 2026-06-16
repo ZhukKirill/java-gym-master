@@ -4,11 +4,10 @@ import java.util.*;
 
 public class Timetable {
 
-    private HashMap<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable;
+    private HashMap<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
         //сохраняем занятие в расписании
-        if (timetable == null) timetable = new HashMap<>();
         if (!timetable.containsKey(trainingSession.getDayOfWeek())) {
             timetable.put(trainingSession.getDayOfWeek(), new TreeMap<>());
         }
